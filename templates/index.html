@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan Surat Masuk Seksi PD Pontren Kemenag Gowa</title>
+  <meta name="theme-color" content="#0b8f2a">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" href="/static/logo-kemenag.png">
+  <link rel="stylesheet" href="/static/style.css">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/static/service-worker.js').catch(()=>{});
+      });
+    }
+  </script>
+</head>
+<body>
+  <header class="app-header">
+    <img src="/static/logo-kemenag.png" alt="Logo Kemenag" class="logo">
+    <div>
+      <h1>LAPORAN SURAT MASUK</h1>
+      <p>Seksi PD Pontren Kemenag Gowa</p>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash">
+        {% for msg in messages %}<div>{{ msg }}</div>{% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <section class="card">
+    <h2>Tambah Surat Masuk</h2>
+    <form action="/tambah" method="POST" enctype="multipart/form-data" class="form-grid">
+      <label>Nomor Berkas<input type="text" name="nomor_berkas" required></label>
+      <label>Tanggal Surat<input type="date" name="tanggal_surat" required></label>
+      <label>Nomor Surat Masuk<input type="text" name="nomor_surat" required></label>
+      <label>Perihal<input type="text" name="perihal" required></label>
+      <label>Nomor Petunjuk<input type="text" name="nomor_petunjuk"></label>
+      <label>Nomor Paket<input type="text" name="nomor_paket"></label>
+      <label>Upload Surat (PDF/JPG/PNG/DOC/DOCX)<input type="file" name="file_surat"></label>
+      <button type="submit" class="btn">Simpan</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Daftar Surat Masuk</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nomor Berkas</th>
+            <th>Tanggal Surat</th>
+            <th>Nomor Surat</th>
+            <th>Perihal</th>
+            <th>Nomor Petunjuk</th>
+            <th>Nomor Paket</th>
+            <th>Berkas</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for s in surat_list %}
+          <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.nomor_berkas }}</td>
+            <td>{{ s.tanggal_surat }}</td>
+            <td>{{ s.nomor_surat }}</td>
+            <td>{{ s.perihal }}</td>
+            <td>{{ s.nomor_petunjuk }}</td>
+            <td>{{ s.nomor_paket }}</td>
+            <td>
+              {% if s.file_surat %}
+                <a href="/uploads/{{ s.file_surat }}" target="_blank">Lihat</a>
+              {% else %}
+                -
+              {% endif %}
+            </td>
+            <td>
+              <form action="/hapus/{{ s.id }}" method="POST" onsubmit="return confirm('Hapus data ini?')">
+                <button class="btn btn-danger" type="submit">Hapus</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Kemenag Gowa • PWA siap dipasang
+  </footer>
+</body>
+</html>

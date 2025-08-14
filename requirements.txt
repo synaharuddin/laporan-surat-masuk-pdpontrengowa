@@ -1,0 +1,4 @@
+
+Flask>=3.0.0,<4
+gunicorn>=21.2
+werkzeug>=3.0.0
